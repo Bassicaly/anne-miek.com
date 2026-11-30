@@ -1,21 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
   <loc>https://www.anne-miek.com/</loc>
 </url>
 <url>
-  <loc>https://www.anne-miek.com/index.php</loc>
-</url>
-<url>
   <loc>https://www.anne-miek.com/hoe.php</loc>
-</url>
-<url>
-  <loc>https://www.anne-miek.com/geschiedenis.php</loc>
 </url>
 <url>
   <loc>https://www.anne-miek.com/osteopaat.php</loc>
@@ -28,6 +17,9 @@
 </url>
 <url>
   <loc>https://www.anne-miek.com/wanneernaardeosteo.php</loc>
+</url>
+<url>
+  <loc>https://www.anne-miek.com/geschiedenis.php</loc>
 </url>
 <url>
   <loc>https://www.anne-miek.com/babies.php</loc>
@@ -45,15 +37,15 @@
   <loc>https://www.anne-miek.com/anne-miek.php</loc>
 </url>
 <url>
-  <loc>https://www.anne-miek.com/vragenlijst.php</loc>
-</url>
-<url>
-  <loc>https://www.anne-miek.com/vragenlijstbabies.php</loc>
+  <loc>https://www.anne-miek.com/anne-miekzingen.php</loc>
 </url>
 <url>
   <loc>https://www.anne-miek.com/tarief.php</loc>
 </url>
 <url>
   <loc>https://www.anne-miek.com/contact.php</loc>
+</url>
+<url>
+  <loc>https://www.anne-miek.com/privacy.php</loc>
 </url>
 </urlset>

@@ -1,7 +1,7 @@
 <?php
 $INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
 $title = "Routebeschrijving Tussen de Bogen";
-$description = "routebeschrijving naar de praktijk op de Tussen de Bogen en parkeer gelegenheid in de omgeving";
+$description = "routebeschrijving naar de praktijk op de Tussen de Bogen en parkeergelegenheid in de omgeving";
 $keywords = "routebeschrijving Tussen de Bogen";
 ?>
 

@@ -1,6 +1,6 @@
 <?php
 $INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
-$title = "Osteopathie en zwangeschap";
+$title = "Osteopathie en zwangerschap";
 $description = "Een veilige manier om moeder en kind zo goed mogelijk voor te bereiden.";
 $keywords = "zwangerschap stuitligging problemen met bekkenbodem obstipatie";
 ?>

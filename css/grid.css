@@ -25,6 +25,7 @@ li, ul {
 
 #main-head img {
 	width: 100%;
+	height: auto;
 	opacity: 0.65;
 	z-index: -1;
 }
@@ -39,6 +40,9 @@ li, ul {
 
 #main-nav {
 	grid-area: nav;
+}
+
+#main-nav>ul {
 	display: grid;
 	grid-template-columns: repeat(8, 1fr);
 }
@@ -47,7 +51,7 @@ li, ul {
 	list-style-type: none;
 }
 
-#main-nav>li {
+#main-nav>ul>li {
 	text-align: center;
 	z-index: 1;
 }
@@ -74,7 +78,7 @@ li, ul {
 	display: none;
 }
 
-nav>li {
+nav>ul>li {
 	text-align: center;
 }
 

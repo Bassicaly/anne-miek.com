@@ -179,14 +179,6 @@ a:active {
     border-top: 2px solid black;
 }
 
-div#vragenlijst {
-    width: 100%;
-}
-
-div#vragenlijst p:hover {
-    background-color: rgba(255, 193, 0, 0.8);
-}
-
 #check {
     float: right;
 }
@@ -217,6 +209,15 @@ div#vragenlijst p:hover {
 
 .right {
     float: right;
+}
+
+#content img {
+    max-width: 100%;
+    height: auto;
+}
+
+#content img.headshot {
+    width: 25%;
 }
 
 .left {

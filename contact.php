@@ -1,7 +1,7 @@
 <?php
 $INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
 $title = "Contact Anne-Miek Osteopathie Amsterdam";
-$description = "contact informatie Osteopaat Anne-Miek de Nijs in Amsterdam. Zeer bekend om haar osteopathie bij kinderen";
+$description = "Contactgegevens, route en parkeren: osteopaat Anne-Miek de Nijs in Amsterdam. Zeer bekend om haar osteopathie bij kinderen";
 $keywords = "contact informatie";
 ?>
 

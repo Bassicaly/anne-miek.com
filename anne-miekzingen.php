@@ -1,7 +1,7 @@
 <?php
 $INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
-$title = "Over Anne-Miek passie voor zingen";
-$description = "Wie is Anne-Miek de Nijs, gepassioneerd accapella zangers.";
+$title = "Anne-Miek en haar passie voor zingen";
+$description = "Wie is Anne-Miek de Nijs, gepassioneerd a-capellazanger.";
 $keywords = "barbershop zingen zangeres Anne-Miek de Nijs accapella";
 ?>
 
@@ -11,7 +11,7 @@ $keywords = "barbershop zingen zangeres Anne-Miek de Nijs accapella";
 
 <section id="content">
 	<h2>Anne-Miek de Nijs</h2>
-	<img class="right" src="/img/_ARO5341.jpg" alt="headshot van Anne-Miek" width="25%">
+	<img class="right headshot" src="/img/_ARO5341.jpg" alt="Portretfoto van Anne-Miek de Nijs" width="534" height="800">
 	<p>Ik zing in 2 vrouwen kwartetten en 1 mix-kwartet. Onderstaande video's zijn meestal van wedstrijden waar wij aan meedoen.</p>
 	<h3>Continental Crush</h3>
 	<div class="embed" data-embed="https://www.youtube-nocookie.com/embed/M0Hkoiltaaw" data-provider="YouTube" data-label="Video" data-title="Video op YouTube" data-width="560" data-height="315"><a href="https://www.youtube.com/watch?v=M0Hkoiltaaw" target="_blank" rel="noopener">Bekijk de video op YouTube</a></div>

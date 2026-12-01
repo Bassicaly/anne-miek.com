@@ -1,0 +1,5 @@
+# Removed pages: send visitors and search engines to the current equivalents
+Redirect 301 /routebrouwersgracht.php /contact.php
+Redirect 301 /routewittedewithstraat.php /contact.php
+Redirect 301 /vragenlijst.php /files/VragenFormulierVolwassenen.pdf
+Redirect 301 /vragenlijstbabies.php /files/VragenformulierBaby.pdf

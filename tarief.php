@@ -1,7 +1,7 @@
 <?php
 	$INC_DIR = $_SERVER["DOCUMENT_ROOT"]. "/inc/";
-	$title = "Vergoedingen";
-	$description = "Prijs van een consult en wat de verzekeraar vergoed";
+	$title = "Tarieven en vergoeding";
+	$description = "Prijs van een consult en wat de verzekeraar vergoedt. Osteopathie bij Anne-Miek in Amsterdam";
 	$keywords = "vergoeding voor behandeling";
 ?>
 
@@ -13,7 +13,7 @@
 	<h2>Kosten / Vergoeding door verzekeraar</h2>
 	<p>Per 1 mei 2024 zijn de tarieven als volgt:</p>
 	<p>1e consult van 1 uur: € 95,- </p>
-	<p>Vervolgconsulten van 45 minuten: € 88-</p>
+	<p>Vervolgconsulten van 45 minuten: € 88,-</p>
 	<p>Consulten voor baby's en kinderen tot 12 jaar zijn 30 minuten: € 65,-</p>
 	<p>Betalingen per pin of contant.</p>
 	<p>Annuleren: Indien U bij verhindering <strong>tenminste 24 uur van te voren afzegt</strong>, wordt de gereserveerde tijd niet in rekening gebracht.</p>

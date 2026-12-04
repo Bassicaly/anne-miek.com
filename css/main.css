@@ -1,281 +1,710 @@
-* {
-    margin: 0px;
-    padding: 0px;
+/*
+ * Anne-Miek Osteopathie - site styles
+ *
+ * Mobile first: the base rules are the small-screen layout, the media queries
+ * at the bottom of each section add the wider layouts.
+ */
+
+/* ---------- Design tokens ---------- */
+:root {
+	--bg: rgb(68, 56, 44);
+	--bg-deep: rgb(48, 39, 30);
+	--text: #fff;
+	--gold: rgb(255, 193, 0);
+	--gold-soft: rgba(255, 193, 0, 0.7);
+	--red: #7f0000;
+	--paper: #ccc;
+
+	--font: system-ui, -apple-system, "Segoe UI", Roboto, Verdana, sans-serif;
+	--measure: 62rem;           /* maximum width of the page content */
+	--gutter: clamp(1rem, 4vw, 2rem);
+	--radius: 6px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
 html {
-    overflow-y: scroll;
-}
-
-header,
-section,
-footer,
-aside,
-nav,
-article,
-hgroup {
-    display: block;
+	overflow-y: scroll;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
 
 body {
-    font-family: Verdana;
-    justify-content: center;
-    background-color: rgb(68, 56, 44);
-    color: white;
+	margin: 0;
+	font-family: var(--font);
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	line-height: 1.6;
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+h1, h2, h3, p, ul, ol {
+	margin: 0 0 .75em;
 }
 
 h2 {
-    /* only seems to work for the first h2 on a page (prijzen.php) */
-    margin-bottom: .5em;
+	font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+	line-height: 1.3;
 }
 
 h3 {
-    margin-bottom: .3em;
+	font-size: 1.15em;
+	margin-bottom: .4em;
 }
 
-p {
-    margin-bottom: .5em;
+img {
+	max-width: 100%;
+	height: auto;
 }
 
-#wrapper {
-    grid-column: 2/3;
+a {
+	color: var(--gold-soft);
 }
 
-fieldset {
-    padding: .5em;
-    margin-bottom: 1em;
+a:hover,
+a:active {
+	color: var(--gold);
 }
 
-legend {
-    margin-left: 1em;
-    margin-bottom: .5em;
+:focus-visible {
+	outline: 2px solid var(--gold);
+	outline-offset: 2px;
 }
 
-.personal input:focus {
-    background: #fc9fff;
+/* ---------- Page layout ---------- */
+#site {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
 }
 
-.open_vragen textarea {
-    min-height: 4em;
-    min-width: 90%;
-    margin: .3em 0;
+#attention {
+	text-align: center;
 }
 
-.checklist label {
-    cursor: pointer;
-    padding-left: 4px;
+#main-head,
+#main-nav,
+#content,
+#main-footer {
+	width: 100%;
+	max-width: var(--measure);
+	margin-inline: auto;
 }
 
-.checklist input[type="checkbox"] {
-    cursor: pointer;
+/* ---------- Header banner ---------- */
+#main-head > div {
+	display: grid;          /* image and title share one cell: title sits on the image */
 }
 
-#top_header {
-    margin: 0 auto;
-    width: 100%;
-    justify-content: center;
+#main-head img,
+#main-head h1 {
+	grid-area: 1 / 1;
 }
 
-#top_header img {
-    width: 100%;
-    opacity: 0.65;
-    z-index: -1;
+#main-head img {
+	width: 100%;
+	height: 4.5rem;         /* phones: a slim banner, the content comes first */
+	object-fit: cover;
+	object-position: center 40%;
+	opacity: 0.28;          /* flower fades into the background */
 }
 
-#top_header h1 {
-    width: 100%;
-    font-size: 3.5em;
-    text-align: center;
-    color: rgba(255, 193, 0, 1);
-    margin: -11% 0 4%;
+#main-head h1 {
+	align-self: center;
+	margin: 0;
+	padding: 0 var(--gutter) 0 4.25rem;   /* leave room for the hamburger on the left */
+	font-size: clamp(1.2rem, 0.7rem + 3vw, 1.6rem);
+	line-height: 1.15;
+	color: var(--gold);
+	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
-#top_menu>a {
-    display: none;
+@media (min-width: 48em) {
+	/* Dark fade at the bottom of the banner so the title stays readable */
+	#main-head > div::after {
+		content: "";
+		grid-area: 1 / 1;
+		pointer-events: none;
+		background: linear-gradient(to bottom, transparent 40%, rgba(48, 39, 30, 0.9) 100%);
+	}
+
+	#main-head h1 {
+		position: relative;
+		z-index: 1;
+	}
+
+	#main-head img {
+		height: auto;
+		min-height: 9rem;
+		max-height: 24rem;  /* don't let the banner fill the whole screen on desktop */
+		opacity: 0.65;
+	}
+
+	#main-head h1 {
+		align-self: end;
+		padding: 0 var(--gutter) .6em;
+		text-align: center;
+		font-size: clamp(2rem, 1rem + 3vw, 3.5rem);
+		text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.6);
+	}
 }
 
-#top_menu li {
-    position: relative;
+/* ---------- Navigation ---------- */
+#main-nav ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-#top_menu>ul>li {
-    width: 14.2%;
-    height: 100%;
-    float: left;
+#main-nav a {
+	display: block;
+	padding: .55em .9em;
+	font-weight: 600;
+	letter-spacing: .01em;
+	text-decoration: none;
+	color: var(--gold);
+	background-color: var(--bg-deep);
+	border: 1px solid var(--gold-soft);
+	border-radius: var(--radius);
+	transition: background-color .15s, color .15s;
 }
 
-#top_menu li ul {
-    display: none;
-    position: absolute;
-    top: 100%;
+#main-nav a:hover,
+#main-nav a:focus-visible {
+	color: var(--bg-deep);
+	background-color: var(--gold);
+	border-color: var(--gold);
 }
 
-#top_menu li:hover ul {
-    display: block;
-    text-align: left;
+/* The toggle button only exists when JavaScript can drive it (see js/nav.js).
+   On phones it is a hamburger sitting in the top-left corner of the header. */
+.nav-toggle {
+	display: none;
+	width: 4.25rem;
+	height: 4.5rem;         /* same height as the header banner */
+	margin: 0;
+	padding: 0;
+	font-size: 0;           /* label stays for screen readers, icon is drawn below */
+	cursor: pointer;
+	color: transparent;
+	border: 0;
+	background-color: transparent;
+	background-image:
+		linear-gradient(var(--gold), var(--gold)),
+		linear-gradient(var(--gold), var(--gold)),
+		linear-gradient(var(--gold), var(--gold));
+	background-repeat: no-repeat;
+	background-size: 1.6rem 3px;
+	background-position: center calc(50% - .5rem), center 50%, center calc(50% + .5rem);
 }
 
-#navmenu {
-    display: grid;
-    grid-template-columns: repeat(7, auto);
+.nav-toggle[aria-expanded="true"] {
+	background-image:
+		linear-gradient(var(--gold), var(--gold));
+	background-size: 0 0;
 }
 
-ul#navmenu,
-ul {
-    list-style-type: none;
+.nav-toggle[aria-expanded="true"]::before,
+.nav-toggle[aria-expanded="true"]::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 1.6rem;
+	height: 3px;
+	margin: -1.5px 0 0 -.8rem;
+	background: var(--gold);
+	transform: rotate(45deg);
 }
 
-ul#navmenu>li {
-    text-align: center;
+.nav-toggle[aria-expanded="true"]::after {
+	transform: rotate(-45deg);
 }
 
-ul#navmenu a {
-    text-decoration: none;
-    background-color: #CCC;
-    border-radius: 5px;
-    color: #7f0000;
-    display: block;
-    padding: 2px;
-    border: 1px solid #7f0000;
+.js .nav-toggle {
+	display: block;
+	position: relative;
 }
 
-ul#navmenu li:hover>a {
-    background-color: #44382C;
+/* Pull the menu up so the hamburger overlays the header; the list opens below it */
+.js #main-nav {
+	margin-top: -4.5rem;
 }
 
-ul#navmenu li:hover a:hover {
-    background-color: rgba(255, 193, 0, 0.8);
+/* Small screens: stacked menu, submenus always visible and indented */
+#main-nav > ul {
+	display: grid;
+	gap: .35rem;
+	padding: .35rem var(--gutter);
 }
 
+.js #main-nav > ul {
+	display: none;
+}
+
+.js #main-nav.nav-open > ul {
+	display: grid;
+	padding-top: .6rem;
+}
+
+.dropdown-content {
+	display: grid;
+	gap: .25rem;
+	margin-top: .25rem !important;
+	padding-left: 1.25rem !important;
+}
+
+.dropdown-content a {
+	font-size: .95em;
+}
+
+/* Wide screens: one row, submenus open on hover / keyboard focus */
+@media (min-width: 48em) {
+	.nav-toggle,
+	.js .nav-toggle {
+		display: none;
+	}
+
+	.js #main-nav {
+		margin-top: 0;
+	}
+
+	#main-nav > ul,
+	.js #main-nav > ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .35rem;
+		padding: .35rem var(--gutter);
+	}
+
+	.js #main-nav > ul {
+		gap: .3rem;
+		padding-inline: .6rem;
+	}
+
+	#main-nav > ul > li > a {
+		padding-inline: .5em;
+		font-size: .92em;
+	}
+
+	#main-nav > ul > li {
+		flex: 1 1 auto;
+		position: relative;
+		text-align: center;
+		z-index: 1;
+	}
+
+	.dropdown-content {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		min-width: 100%;
+		margin-top: 0 !important;
+		padding: .35rem 0 0 0 !important;
+		text-align: left;
+		box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+	}
+
+	.dropdown-content a {
+		white-space: nowrap;
+	}
+}
+
+@media (min-width: 62em) {
+	.js #main-nav > ul {
+		gap: .35rem;
+		padding-inline: var(--gutter);
+	}
+
+	#main-nav > ul > li > a {
+		padding-inline: .9em;
+		font-size: 1em;
+	}
+}
+
+@media (min-width: 48em) {
+	.dropdown:hover .dropdown-content,
+	.dropdown:focus-within .dropdown-content,
+	.dropdown.open .dropdown-content {
+		display: grid;
+	}
+}
+
+/* ---------- Content ---------- */
 #content {
-    float: left;
-    width: auto;
-    margin: 20px;
+	flex: 1 0 auto;         /* pushes the footer to the bottom on short pages */
+	padding: var(--gutter);
+}
+
+#content::after {           /* contain floated images */
+	content: "";
+	display: block;
+	clear: both;
 }
 
 #content ul {
-    list-style-type: disc;
-    margin: 20px 0px 20px 30px;
+	list-style: disc;
+	margin: 1em 0 1em 1.5em;
 }
 
 #content ul li {
-    padding: 5px;
+	padding: .25em 0;
 }
 
-#content a:link,
-a:visited {
-    color: rgba(255, 193, 0, 0.7);
-}
-
-#content a:hover,
-a:active {
-    color: rgb(255, 193, 0);
-}
-
-#main-footer {
-    clear: both;
-    text-align: center;
-    padding: 20px;
-    border-top: 2px solid black;
-}
-
-#check {
-    float: right;
-}
-
-.example>p {
-    font-style: italic;
-    padding: 10px 0px 10px 30px;
-}
-
-.example {
-    font-style: italic;
-    font-weight: bold;
-    padding: 20px;
-}
-
-.mylogo {
-    font-weight: bold;
-    color: #CC3300;
-}
-
-.italic {
-    font-style: italic;
-}
-
-.bold {
-    font-weight: bold;
-}
-
-.right {
-    float: right;
-}
-
-#content img {
-    max-width: 100%;
-    height: auto;
+/* Images: stacked and centred on phones, floated beside the text on wider screens */
+#content img.right {
+	display: block;
+	margin: 0 auto 1em;
 }
 
 #content img.headshot {
-    width: 25%;
+	width: min(100%, 22rem);
 }
 
-.left {
-    float: left;
+@media (min-width: 40em) {
+	#content img.right {
+		float: right;
+		margin: 0 0 1em 1.5em;
+	}
+
+	#content img.headshot {
+		width: 30%;
+		min-width: 12rem;
+	}
 }
 
+.italic { font-style: italic; }
+.bold   { font-weight: bold; }
+.mylogo { font-weight: bold; color: #cc3300; }
+
+.example {
+	font-style: italic;
+	font-weight: bold;
+	padding: 1em 0 1em 1.5em;
+	border-left: 3px solid var(--gold-soft);
+}
+
+/* ---------- Overview cards (Voor wie?) ---------- */
+.cards {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+
+@media (min-width: 40em) {
+	.cards {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.card {
+	display: block;
+	padding: 1rem 1.25rem;
+	text-decoration: none;
+	color: var(--text);
+	background-color: var(--bg-deep);
+	border: 1px solid var(--gold-soft);
+	border-radius: var(--radius);
+	transition: background-color .15s, border-color .15s;
+}
+
+.card h3 {
+	color: var(--gold);
+}
+
+.card p {
+	margin: 0;
+}
+
+.card:hover,
+.card:focus-visible {
+	border-color: var(--gold);
+	background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Hobby page: videos ---------- */
+.intro {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.intro p {
+	margin: 0;
+}
+
+.lead {
+	font-style: italic;
+	font-size: 1.15em;
+	line-height: 1.55;
+}
+
+.intro .portrait {
+	width: min(100%, 16rem);
+}
+
+@media (min-width: 40em) {
+	.intro {
+		flex-direction: row;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.intro .portrait {
+		flex: 0 0 16rem;
+	}
+}
+
+/* The four voice parts: a plain "sum" list instead of bullets */
+#content ul.parts {
+	list-style: none;
+	margin-left: 0;
+	padding: .75rem 1.25rem;
+	background-color: var(--bg-deep);
+	border-left: 3px solid var(--gold-soft);
+	border-radius: var(--radius);
+}
+
+.parts strong {
+	color: var(--gold);
+}
+
+.parts .sum {
+	margin-top: .35em;
+	padding-top: .6em;
+	font-weight: bold;
+	border-top: 1px solid var(--gold-soft);
+}
+
+#content h2:not(:first-child) {
+	margin-top: 1.75em;
+}
+
+.videos {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0 1.5rem;
+}
+
+.video-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
+.videos .embed {
+	max-width: none !important;   /* js/embed.js sets a fixed max-width; let the grid decide */
+}
+
+@media (min-width: 40em) {
+	.videos {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.video-group.wide {
+		grid-column: 1 / -1;
+	}
+
+	.video-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ---------- Contact: address beside the map, street views side by side ---------- */
+.location-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0 1.5rem;
+}
+
+.location-top .embed {
+	max-width: none !important;
+}
+
+@media (min-width: 48em) {
+	.location-top {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+}
+
+#content li.streetviews {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	list-style: none;
+}
+
+.streetviews .embed {
+	flex: 1 1 16rem;
+	width: auto;
+}
+
+/* ---------- CV (Over mij) ---------- */
+#content ul.milestones {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: .5rem;
+	margin: 1rem 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+#content ul.milestones li {
+	padding: .6rem .75rem;
+	font-size: .9em;
+	line-height: 1.35;
+	background-color: var(--bg-deep);
+	border: 1px solid var(--gold-soft);
+	border-radius: var(--radius);
+}
+
+.milestones strong {
+	display: block;
+	font-size: 1.5em;
+	line-height: 1.2;
+	color: var(--gold);
+}
+
+#content ul.cv {
+	margin: .5rem 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+#content ul.cv li {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0;
+	padding: .5em 0;
+	border-top: 1px solid rgba(255, 193, 0, 0.2);
+}
+
+.cv .year {
+	font-weight: 600;
+	color: var(--gold);
+	font-variant-numeric: tabular-nums;
+}
+
+.cv-note {
+	font-style: italic;
+}
+
+@media (min-width: 40em) {
+	#content ul.cv li {
+		grid-template-columns: 8.5rem minmax(0, 1fr);
+		gap: 1rem;
+	}
+}
+
+details.more {
+	margin-bottom: 1rem;
+}
+
+details.more summary {
+	display: inline-block;
+	padding: .5em 1.2em;
+	font-weight: 600;
+	cursor: pointer;
+	color: var(--gold);
+	background-color: var(--bg-deep);
+	border: 1px solid var(--gold-soft);
+	border-radius: var(--radius);
+	list-style: none;
+}
+
+details.more summary::-webkit-details-marker {
+	display: none;
+}
+
+details.more summary::after {
+	content: " \25BE";
+}
+
+details.more[open] summary::after {
+	content: " \25B4";
+}
+
+details.more summary:hover,
+details.more summary:focus-visible {
+	color: var(--bg-deep);
+	background-color: var(--gold);
+	border-color: var(--gold);
+}
+
+details.more[open] summary {
+	margin-bottom: .5rem;
+}
+
+/* ---------- Contact: locations ---------- */
 .locations {
-    display: flex;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
 }
 
-.location {
-    margin-right: 1.5em;
-}
-
+.location,
 .vcard {
-    margin-right: 1.5em;
+	flex: 1 1 16rem;
+	min-width: 0;
 }
 
-.attention {
-    text-align: center;
-}
-/* Click-to-load embeds (see js/embed.js) */
+/* ---------- Click-to-load embeds (see js/embed.js) ---------- */
 .embed {
-    width: 100%;
-    margin-bottom: 1em;
+	width: 100%;
+	margin-bottom: 1em;
 }
 
 .embed iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
 }
 
 .embed.embed-ready {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .6em;
-    padding: 1em;
-    text-align: center;
-    background-color: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 193, 0, 0.5);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: .6em;
+	padding: 1em;
+	text-align: center;
+	background-color: rgba(0, 0, 0, 0.25);
+	border: 1px solid rgba(255, 193, 0, 0.5);
 }
 
 .embed button {
-    font: inherit;
-    padding: .5em 1.2em;
-    cursor: pointer;
-    color: #7f0000;
-    background-color: #CCC;
-    border: 1px solid #7f0000;
-    border-radius: 5px;
+	font: inherit;
+	font-weight: 600;
+	padding: .5em 1.2em;
+	cursor: pointer;
+	color: var(--gold);
+	background-color: var(--bg);
+	border: 1px solid var(--gold-soft);
+	border-radius: var(--radius);
+	transition: background-color .15s, color .15s;
 }
 
 .embed button:hover,
-.embed button:focus {
-    background-color: rgba(255, 193, 0, 0.8);
+.embed button:focus-visible {
+	color: var(--bg-deep);
+	background-color: var(--gold);
+	border-color: var(--gold);
+}
+
+/* ---------- Footer ---------- */
+#main-footer {
+	padding: 1.25rem var(--gutter);
+	text-align: center;
+	border-top: 2px solid var(--bg-deep);
 }

@@ -229,3 +229,7 @@ pip-log.txt
 #############
 ## Personal
 #############
+
+# Claude Code
+.claude/
+handoff.md

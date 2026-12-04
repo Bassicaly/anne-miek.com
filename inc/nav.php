@@ -1,7 +1,6 @@
 	<nav id="main-nav">
-		<a href="#top_menu" title="Show navigation">Show navigation</a>
-		<a href="#" title="Hide navigation">Hide navigation</a>
-		<ul>
+		<button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-menu">Menu</button>
+		<ul id="main-menu">
 			<li><a href="/index.php">Home</a></li>
 			<li class="dropdown"><a href="/osteopaat.php">Osteopathie</a>
 				<ul class="dropdown-content">
@@ -12,7 +11,7 @@
 					<li><a href="/geschiedenis.php">Geschiedenis</a></li>
 				</ul>
 			</li>
-			<li class="dropdown"><a href="#">Voor wie?</a>
+			<li class="dropdown"><a href="/voorwie.php">Voor wie?</a>
 				<ul class="dropdown-content">
 					<li><a href="/babies.php">Baby's</a></li>
 					<li><a href="/kinderen.php">Kinderen</a></li>

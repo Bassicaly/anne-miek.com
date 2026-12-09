@@ -37,12 +37,13 @@
 	<link rel="icon" type="image/png" href="/img/favicon.png">
 	<script>document.documentElement.className += ' js';</script>
 	<script defer src="/js/nav.js"></script>
+	<script defer src="/js/notice.js"></script>
 	<script defer src="/js/embed.js"></script>
 </head>
 
 <body>
 	<div id="site">
-		<div id="attention"><?php require($INC_DIR. "attention.php"); ?></div>
+		<div id="attention"><?php render_notice($INC_DIR . "notice.php"); ?></div>
 		<header id="main-head">
 			<div>
 				<img src="/img/bloeminhandenheader.png" alt="bloem in handen" width="1000" height="493">

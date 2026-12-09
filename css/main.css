@@ -96,6 +96,62 @@ a:active {
 	margin-inline: auto;
 }
 
+/* ---------- Notice bar (see inc/notice.php) ---------- */
+.notice-bar {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	gap: .75rem;
+	padding: .6rem var(--gutter);
+	text-align: center;
+}
+
+.notice-bar p {
+	margin: 0;
+}
+
+.notice-info {
+	color: var(--text);
+	background-color: var(--bg-deep);
+	border-bottom: 2px solid var(--gold-soft);
+}
+
+.notice-belangrijk {
+	color: var(--bg-deep);
+	font-weight: 600;
+	background-color: var(--gold);
+}
+
+.notice-belangrijk a {
+	color: inherit;
+}
+
+.notice-close {
+	flex: 0 0 auto;
+	width: 2rem;
+	height: 2rem;
+	margin: -.2rem 0;
+	padding: 0;
+	font: inherit;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radius);
+}
+
+.notice-close:hover,
+.notice-close:focus-visible {
+	background-color: rgba(255, 193, 0, 0.25);
+}
+
+.notice-belangrijk .notice-close:hover,
+.notice-belangrijk .notice-close:focus-visible {
+	background-color: rgba(48, 39, 30, 0.2);
+}
+
 /* ---------- Header banner ---------- */
 #main-head > div {
 	display: grid;          /* image and title share one cell: title sits on the image */

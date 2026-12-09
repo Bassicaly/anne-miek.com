@@ -19,7 +19,7 @@
  * shows the notice instead of hiding it; you will see it on the page.
  */
 return [
-	'message' => 'Mijn voicemail werkt op dit moment niet. Stuur mij bij voorkeur een e-mail: <a href="mailto:osteopathie@anne-miek.com">osteopathie@anne-miek.com</a>',
+	'message' => 'Mijn voicemail komt niet door. Stuur mij bij voorkeur een e-mail: <a href="mailto:osteopathie@anne-miek.com">osteopathie@anne-miek.com</a>',
 	'type'    => 'info',
 	'from'    => '',
 	'until'   => '',

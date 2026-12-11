@@ -69,4 +69,34 @@
       }
       return $date;
     }
+
+    /**
+     *  Returns the GA4 measurement ID from the settings file (see inc/analytics.php),
+     *  or '' when Analytics is switched off or the ID looks invalid.
+     */
+    function analytics_id($file)
+    {
+      if (!is_file($file)) return '';
+      $settings = require $file;
+      $id = is_array($settings) ? trim($settings['measurement_id'] ?? '') : '';
+      return preg_match('/^G-[A-Z0-9]{6,}$/', $id) ? $id : '';
+    }
+
+    /**
+     *  Prints the consent banner. It stays hidden until js/consent.js decides to
+     *  show it, and nothing is sent to Google before the visitor accepts.
+     */
+    function render_consent_banner($id)
+    {
+      if ($id === '') return;
+      echo '<div id="consent" class="consent-bar" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" data-ga-id="' . htmlspecialchars($id, ENT_QUOTES) . '" hidden>'
+         . '<p id="consent-title" class="consent-title">Cookies en meten</p>'
+         . '<p id="consent-text">Ik gebruik Google Analytics om te meten hoe de website wordt gebruikt en om de site te verbeteren. '
+         . 'Dat is tracking door Google, en alleen met uw toestemming. '
+         . '<a href="/privacy.php#website-en-cookies">Meer informatie</a></p>'
+         . '<div class="consent-actions">'
+         . '<button type="button" class="consent-btn" data-consent="granted">Akkoord</button>'
+         . '<button type="button" class="consent-btn" data-consent="denied">Liever niet</button>'
+         . '</div></div>';
+    }
 ?>

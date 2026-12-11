@@ -30,5 +30,18 @@ $keywords = "AVG WGBO privacy gegevens beroepsgeheim";
 			<li>een korte omschrijving van de behandeling, zoals bijvoorbeeld 'behandeling fysiotherapie', of 'psychosociaal consult'</li>
 			<li>de tarief kosten</li>
 		</ul>
+	<h2 id="website-en-cookies">WEBSITE EN COOKIES</h2>
+	<p>Deze website werkt zonder cookies. Alleen als u daarvoor toestemming geeft, gebruik ik Google Analytics om te meten hoe de website wordt gebruikt, bijvoorbeeld welke pagina's worden bekeken. Ik gebruik deze gegevens alleen om de website te verbeteren.</p>
+	<p><strong>Let op: dit is tracking door Google.</strong> Als u toestemming geeft, plaatst Google cookies (<em>_ga</em> en <em>_ga_XSCNNF58D4</em>) en ontvangt Google gegevens over uw bezoek, zoals de bezochte pagina's, uw apparaat en browser en een globale schatting van uw locatie. Google kan deze gegevens ook buiten de Europese Unie verwerken, onder meer in de Verenigde Staten. Zie ook <a href="https://policies.google.com/technologies/partner-sites?hl=nl" target="_blank" rel="noopener">hoe Google gegevens gebruikt</a>.</p>
+	<p>Ik heb Google Analytics zo ingesteld dat:</p>
+		<ul>
+			<li>de gegevens niet worden gebruikt voor advertenties,</li>
+			<li>de gegevens niet worden gekoppeld aan andere gegevens van Google,</li>
+			<li>de gegevens na 2 maanden worden verwijderd.</li>
+		</ul>
+	<p>Gegevens uit uw dossier, uw afspraken en wat u in de zoekfunctie op de pagina met vergoedingen typt, worden niet gemeten.</p>
+	<p>U kiest zelf: zonder uw toestemming wordt er niets gemeten en werkt de website gewoon. Uw keuze wordt in uw eigen browser onthouden (12 maanden). U kunt uw keuze op elk moment wijzigen of intrekken via <strong>Cookie-instellingen</strong> onderaan elke pagina. Als u uw toestemming intrekt, worden de cookies van Google verwijderd.</p>
+	<p>De grondslag voor deze verwerking is uw toestemming (artikel 6 lid 1 onder a van de AVG).</p>
+	<p>De video's van YouTube en de kaarten van Google Maps op deze website worden pas geladen nadat u daarop heeft geklikt. Google kan dan ook cookies plaatsen. Dit staat los van de meting hierboven.</p>
 </section>
 <?php require($INC_DIR . "footer.php"); ?>

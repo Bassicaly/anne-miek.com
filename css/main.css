@@ -152,6 +152,83 @@ a:active {
 	background-color: rgba(48, 39, 30, 0.2);
 }
 
+/* ---------- Consent banner and footer links (see js/consent.js) ---------- */
+.consent-bar {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 100;
+	max-height: 70vh;
+	overflow-y: auto;
+	padding: .9rem var(--gutter);
+	background-color: var(--bg-deep);
+	border-top: 2px solid var(--gold);
+	box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.consent-bar > * {
+	max-width: var(--measure);
+	margin-inline: auto;
+}
+
+.consent-bar p {
+	margin-bottom: .5rem;
+}
+
+.consent-title {
+	font-weight: 700;
+	color: var(--gold);
+}
+
+.consent-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+}
+
+/* both choices look exactly the same on purpose */
+.consent-btn {
+	padding: .55em 1.4em;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	color: var(--gold);
+	background-color: var(--bg);
+	border: 1px solid var(--gold);
+	border-radius: var(--radius);
+}
+
+.consent-btn:hover,
+.consent-btn:focus-visible {
+	color: var(--bg-deep);
+	background-color: var(--gold);
+}
+
+html.consent-open body {
+	padding-bottom: var(--consent-h, 0);   /* keep the page end reachable above the bar */
+}
+
+.footer-links {
+	margin: .5rem 0 0;
+	font-size: .9em;
+}
+
+.link-button {
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	color: var(--gold-soft);
+	background: none;
+	border: 0;
+	text-decoration: underline;
+}
+
+.link-button:hover,
+.link-button:focus-visible {
+	color: var(--gold);
+}
+
 /* ---------- Header banner ---------- */
 #main-head > div {
 	display: grid;          /* image and title share one cell: title sits on the image */

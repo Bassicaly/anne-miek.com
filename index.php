@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Anne-Miek Osteopathie";
 $description = "Osteopathie: een veilige geneeswijze die meedenkt met uw lichaam en u helpt bij herstellen van klachten. Anne-Miek de Nijs in Amsterdam";
 $keywords = "osteopathie amsterdam geschikt voor iedereen geneeswijze zachte behandeltechnieken";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Osteopathie: een veilige geneeswijze die meedenkt met uw lichaam en u helpt bij herstellen van klachten.</h2>
@@ -21,4 +21,4 @@ $keywords = "osteopathie amsterdam geschikt voor iedereen geneeswijze zachte beh
 	</ul>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

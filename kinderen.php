@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Osteopathie bij kinderen";
 $description = "Osteopathie bij kinderen heeft vaak baat bij motorische ontwikkelingen, astma, eczeem, bedlassen, buikpijn, gedragsproblemen, etc.";
 $keywords = "astma kinderen buikpijn motorische ontwikkeling eczeem gedragsproblemen leerproblemen dyslexie hyperactiviteit";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Osteopathie bij kinderen</h2>
@@ -31,4 +31,4 @@ $keywords = "astma kinderen buikpijn motorische ontwikkeling eczeem gedragsprobl
 	</ul>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

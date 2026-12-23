@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Osteopathie en zwangerschap";
 $description = "Een veilige manier om moeder en kind zo goed mogelijk voor te bereiden.";
 $keywords = "zwangerschap stuitligging problemen met bekkenbodem obstipatie";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Osteopathie bij zwangerschap</h2>
@@ -29,4 +29,4 @@ $keywords = "zwangerschap stuitligging problemen met bekkenbodem obstipatie";
 	</ul>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

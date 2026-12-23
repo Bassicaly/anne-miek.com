@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Osteopathisch onderzoek";
 $description = "Er wordt onderzocht door welk bewegingsverlies het lichaam niet meer uit zichzelf herstelt.";
 $keywords = "het osteopathisch onderzoek anamneze";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Onderzoek: wat gebeurt er?</h2>
@@ -18,4 +18,4 @@ $keywords = "het osteopathisch onderzoek anamneze";
 	<p>Osteopaten werken samen met reguliere geneeskundigen. Dankzij hun opleiding herkennen osteopaten klachten die nader onderzoek vereisen door bijvoorbeeld de huisarts of de specialist. Als het nodig is, wordt er naar hen doorverwezen.</p>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

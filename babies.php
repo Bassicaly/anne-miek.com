@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Osteopathie bij baby's";
 $description = "Osteopathie bij baby's kan goed helpen bij huilbaby's, slaapproblemen, onrust, refluxklachten, voorkeurshouding, platte schedel, darmkrampjes, exceem en nog meer.";
 $keywords = "baby's huilbaby's afgeplat hoofd darmkrampjes refluxklachten eczeem";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Osteopathie bij baby's</h2>
@@ -32,4 +32,4 @@ $keywords = "baby's huilbaby's afgeplat hoofd darmkrampjes refluxklachten eczeem
 	<p>Osteopaten werken samen met reguliere geneeskundigen. Dankzij hun opleiding herkennen osteopaten klachten die nader onderzoek vereisen door bijvoorbeeld de huisarts of de specialist. Als het nodig is, verwijst de osteopaat naar hen door.</p>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

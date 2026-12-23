@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Wanneer naar de Osteopaat";
 $description = "Klachten aan de rug, nek, schouder, heup, bekken, maag en darmen maar ook huilbaby's, zwangerschap, verstuikingen, whiplash, hoofdpijn, RSI, vermoeidheid etc.";
 $keywords = "osteopathie is voor rug of nekpijn whiplash migraine sportblessures hoofdpijn";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Wanneer naar een osteopaat</h2>
@@ -38,4 +38,4 @@ $keywords = "osteopathie is voor rug of nekpijn whiplash migraine sportblessures
 	</p>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Osteopathie bij volwassenen";
 $description = "Osteopathie bij volwassenen kan over allerlei klachten gaan: rug- en nekklachten, whiplash, RSI, migraine, incontinentie, maag- en darmklachten";
 $keywords = "osteopathie bij volwassenen onoplosbaar oorzaak vinden";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Volwassenen</h2>
@@ -16,4 +16,4 @@ $keywords = "osteopathie bij volwassenen onoplosbaar oorzaak vinden";
 	<p>Osteopathie is een veilige behandelmethode, die gebaseerd is op principes uit embryologie, fysiologie, anatomie en neurologie. Ik behandel ook kinderen, baby's en zwangere vrouwen.</p>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

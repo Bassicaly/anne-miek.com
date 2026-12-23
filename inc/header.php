@@ -1,8 +1,9 @@
-<?php require($INC_DIR. "functions.php"); ?>
-
 <!DOCTYPE html>
 
 <?php
+	// Pages set their own title and description; these defaults only protect a page that forgets to
+	$title = $title ?? "Anne-Miek Osteopathie";
+	$description = $description ?? "Osteopathie in Amsterdam bij Anne-Miek de Nijs.";
 	// Full page title, with the practice name added where the page title lacks it
 	$site_name = "Anne-Miek Osteopathie";
 	$full_title = (stripos($title, $site_name) === false) ? $title . " - " . $site_name : $title;
@@ -43,7 +44,7 @@
 
 <body>
 	<div id="site">
-		<div id="attention"><?php render_notice($INC_DIR . "notice.php"); ?></div>
+		<div id="attention"><?php render_notice(INC_DIR . "notice.php"); ?></div>
 		<header id="main-head">
 			<div>
 				<img src="/img/bloeminhandenheader.png" alt="bloem in handen" width="1000" height="493">

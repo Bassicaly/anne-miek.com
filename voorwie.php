@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Voor wie?";
 $description = "Osteopathie voor baby's, kinderen, zwangeren en volwassenen. Anne-Miek Osteopathie in Amsterdam behandelt de hele familie.";
 $keywords = "osteopathie baby's kinderen zwangeren volwassenen amsterdam";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Voor wie?</h2>
@@ -32,4 +32,4 @@ $keywords = "osteopathie baby's kinderen zwangeren volwassenen amsterdam";
 	</div>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

@@ -4,3 +4,6 @@ Redirect 301 /routewittedewithstraat.php /contact.php
 Redirect 301 /vragenlijst.php /contact.php
 Redirect 301 /vragenlijstbabies.php /contact.php
 Redirect 301 /routetussendebogen.php /contact.php
+
+# The includes are not pages: nobody should request them directly
+RedirectMatch 403 ^/inc/

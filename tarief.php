@@ -1,13 +1,13 @@
 <?php
-	$INC_DIR = $_SERVER["DOCUMENT_ROOT"]. "/inc/";
+	require_once __DIR__ . "/inc/bootstrap.php";
 	$title = "Tarieven en vergoeding";
 	$description = "Prijs van een consult en wat de verzekeraar vergoedt. Osteopathie bij Anne-Miek in Amsterdam";
 	$keywords = "vergoeding voor behandeling";
 ?>
 
-<?php require($INC_DIR. "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR. "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 	<section id="content">
 	<h2>Kosten / Vergoeding door verzekeraar</h2>
@@ -23,4 +23,4 @@
 	<p>Ik ben aangesloten bij het <a href="https://osteopathie-nro.nl/" target="_blank">Nederlands Register voor Osteopathie (NRO)</a> en de <a href="https://www.osteopathie.nl" target="_blank">NVO</a></p>
 	</section>
 
-<?php require($INC_DIR. "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

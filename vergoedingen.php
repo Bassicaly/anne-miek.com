@@ -1,5 +1,5 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Vergoedingen osteopathie per verzekeraar";
 $description = "Zoek snel wat uw zorgverzekeraar vergoedt voor osteopathie: bedrag per consult en per jaar, per pakket. Overzicht per 1 januari 2027 (ter oriëntatie).";
 $keywords = "vergoeding osteopathie zorgverzekeraar aanvullende verzekering";
@@ -141,9 +141,9 @@ function h($text) {
 }
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Vergoedingen per verzekeraar</h2>
@@ -208,4 +208,4 @@ function h($text) {
 
 <script defer src="/js/vergoedingen.js"></script>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

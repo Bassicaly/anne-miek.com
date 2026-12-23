@@ -21,6 +21,7 @@
 	
 	<meta name="description" content="<?= htmlspecialchars($description) ?>">
 	<!-- Use keyword-rich description, less than 160 characters -->
+	<?php if (!empty($noindex)): ?><meta name="robots" content="noindex"><?php endif; ?>
 	<link rel="canonical" href="<?= htmlspecialchars($canonical_url) ?>">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="nl_NL">
@@ -37,9 +38,9 @@
 	<link rel="stylesheet" href="<?=auto_version('/css/main.css')?>">
 	<link rel="icon" type="image/png" href="/img/favicon.png">
 	<script>document.documentElement.className += ' js';</script>
-	<script defer src="/js/nav.js"></script>
-	<script defer src="/js/notice.js"></script>
-	<script defer src="/js/embed.js"></script>
+	<script defer src="<?=auto_version('/js/nav.js')?>"></script>
+	<script defer src="<?=auto_version('/js/notice.js')?>"></script>
+	<script defer src="<?=auto_version('/js/embed.js')?>"></script>
 </head>
 
 <body>
@@ -47,7 +48,7 @@
 		<div id="attention"><?php render_notice(INC_DIR . "notice.php"); ?></div>
 		<header id="main-head">
 			<div>
-				<img src="/img/bloeminhandenheader.png" alt="bloem in handen" width="1000" height="493">
+				<img src="/img/bloeminhandenheader.webp" alt="bloem in handen" width="1000" height="493" fetchpriority="high">
 				<h1>Anne-Miek Osteopathie</h1>				
 			</div>
 		</header>

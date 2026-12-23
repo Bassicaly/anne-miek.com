@@ -13,7 +13,7 @@ $keywords = "barbershop zingen zangeres Anne-Miek de Nijs accapella";
 	<h2>Wat is barbershop?</h2>
 	<div class="intro">
 		<p class="lead">Stel je vier stemmen voor die zó zuiver samensmelten, dat het lijkt alsof je een vijfde stem hoort meezingen. Dat magie-effect noemen we <em>ringing chords</em>, en het is het geheim achter barbershopmuziek.</p>
-		<img class="portrait" src="/img/anne-miekbw.jpg" alt="Zwart-witfoto van een lachende Anne-Miek de Nijs" width="908" height="803">
+		<img class="portrait" src="/img/anne-miekbw.jpg" alt="Zwart-witfoto van een lachende Anne-Miek de Nijs" loading="lazy" width="908" height="803">
 	</div>
 
 	<h3>Barbershopwiskunde:</h3>

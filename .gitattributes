@@ -20,3 +20,10 @@
 *.PDF	 diff=astextplain
 *.rtf	 diff=astextplain
 *.RTF	 diff=astextplain
+
+# Keep out of the deploy release (git archive): not part of the website
+/scripts            export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/img/bloeminhandenheader.xcf export-ignore
+/img/bloeminhanden.png       export-ignore

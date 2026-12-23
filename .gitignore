@@ -233,6 +233,3 @@ pip-log.txt
 # Claude Code
 .claude/
 handoff.md
-
-# Source documents that must not be committed
-*.docx

@@ -49,7 +49,7 @@ function Get-DeployConfig {
 		throw "Missing $ConfigPath. Copy deploy.local.example.psd1 and fill in host and user."
 	}
 
-	return Import-PowerShellDataFile $ConfigPath
+	Import-PowerShellDataFile $ConfigPath
 }
 
 function Get-RemoteLayout {
@@ -57,7 +57,7 @@ function Get-RemoteLayout {
 
 	$base = if ($Rehearsal) { '/deployTest' } else { '' }
 
-	return [pscustomobject]@{
+	[pscustomobject]@{
 		Live     = "$base/website"
 		Incoming = "$base/release-$Stamp"
 		Previous = "$base/website-prev-$Stamp"
@@ -120,7 +120,7 @@ function New-Release {
 	}
 
 	Write-Host "Release: $($files.Count) files, $sizeMb MB."
-	return $releaseDir
+	$releaseDir
 }
 
 
@@ -130,7 +130,7 @@ function Read-Password {
 	param([string]$User)
 
 	$secure = Read-Host "Strato password for $User" -AsSecureString
-	return [Net.NetworkCredential]::new('', $secure).Password
+	[Net.NetworkCredential]::new('', $secure).Password
 }
 
 function Invoke-Sftp {
@@ -147,7 +147,7 @@ function Invoke-Sftp {
 		Remove-Item $batchPath -Force
 	}
 
-	return [pscustomobject]@{
+	[pscustomobject]@{
 		Succeeded = ($exitCode -eq 0)
 		Output    = ($output -join "`n")
 	}
@@ -238,7 +238,7 @@ function Test-LiveSite {
 		}
 	}
 
-	return $allOk
+	$allOk
 }
 
 function Show-RehearsalResult {

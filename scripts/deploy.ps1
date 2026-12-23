@@ -40,23 +40,19 @@ $SmokeTestPaths = @('/', '/tarief.php', '/vergoedingen.php', '/css/main.css')
 
 # ---------------------------------------------------------------- configuration
 
-function Get-DeployConfig
-{
-	if (-not (Test-Path $PsftpPath))
-	{
+function Get-DeployConfig {
+	if (-not (Test-Path $PsftpPath)) {
 		throw "psftp not found at $PsftpPath (install PuTTY)."
 	}
 
-	if (-not (Test-Path $ConfigPath))
-	{
+	if (-not (Test-Path $ConfigPath)) {
 		throw "Missing $ConfigPath. Copy deploy.local.example.psd1 and fill in host and user."
 	}
 
 	return Import-PowerShellDataFile $ConfigPath
 }
 
-function Get-RemoteLayout
-{
+function Get-RemoteLayout {
 	param([bool]$Rehearsal, [string]$Stamp)
 
 	$base = if ($Rehearsal) { '/deployTest' } else { '' }
@@ -71,42 +67,35 @@ function Get-RemoteLayout
 
 # ------------------------------------------------------------------------- git
 
-function Assert-DeployableRef
-{
+function Assert-DeployableRef {
 	param([string]$GitRef, [bool]$Rehearsal)
 
-	if ($Rehearsal)
-	{
+	if ($Rehearsal) {
 		return
 	}
 
 	$branch = (git -C $RepoRoot rev-parse --abbrev-ref HEAD).Trim()
-	if ($GitRef -eq 'HEAD' -and $branch -ne 'main')
-	{
+	if ($GitRef -eq 'HEAD' -and $branch -ne 'main') {
 		throw "You are on '$branch'. Real deploys come from main (use -Ref to override)."
 	}
 
 	git -C $RepoRoot fetch -q
 	$refCommit = (git -C $RepoRoot rev-parse $GitRef).Trim()
 	$mainCommit = (git -C $RepoRoot rev-parse origin/main).Trim()
-	if ($refCommit -ne $mainCommit)
-	{
+	if ($refCommit -ne $mainCommit) {
 		throw "$GitRef is not the same commit as origin/main. Push or pull first."
 	}
 }
 
-function Assert-NativeSuccess
-{
+function Assert-NativeSuccess {
 	param([string]$FailureMessage)
 
-	if ($LASTEXITCODE -ne 0)
-	{
+	if ($LASTEXITCODE -ne 0) {
 		throw $FailureMessage
 	}
 }
 
-function New-Release
-{
+function New-Release {
 	param([string]$GitRef, [string]$WorkDir)
 
 	$releaseDir = Join-Path $WorkDir 'site'
@@ -121,14 +110,12 @@ function New-Release
 	Assert-NativeSuccess 'Unpacking the release failed.'
 
 	$files = @(Get-ChildItem $releaseDir -Recurse -File)
-	if ($files.Count -eq 0)
-	{
+	if ($files.Count -eq 0) {
 		throw 'The release is empty.'
 	}
 
 	$sizeMb = [math]::Round(($files | Measure-Object Length -Sum).Sum / 1MB, 1)
-	if ($sizeMb -gt $MaxReleaseMb)
-	{
+	if ($sizeMb -gt $MaxReleaseMb) {
 		throw "Release is $sizeMb MB, far too big. Is export-ignore working?"
 	}
 
@@ -139,28 +126,24 @@ function New-Release
 
 # ------------------------------------------------------------------------ sftp
 
-function Read-Password
-{
+function Read-Password {
 	param([string]$User)
 
 	$secure = Read-Host "Strato password for $User" -AsSecureString
 	return [Net.NetworkCredential]::new('', $secure).Password
 }
 
-function Invoke-Sftp
-{
+function Invoke-Sftp {
 	param($Session, [string[]]$Commands)
 
 	$batchPath = Join-Path $Session.WorkDir 'batch.txt'
 	Set-Content -Path $batchPath -Value $Commands -Encoding ascii
 
-	try
-	{
+	try {
 		$output = & $PsftpPath -batch -pw $Session.Password -b $batchPath "$($Session.User)@$($Session.Host)" 2>&1
 		$exitCode = $LASTEXITCODE
 	}
-	finally
-	{
+	finally {
 		Remove-Item $batchPath -Force
 	}
 
@@ -170,12 +153,10 @@ function Invoke-Sftp
 	}
 }
 
-function Assert-Sftp
-{
+function Assert-Sftp {
 	param($Result, [string]$FailureMessage)
 
-	if (-not $Result.Succeeded)
-	{
+	if (-not $Result.Succeeded) {
 		throw "$FailureMessage`n$($Result.Output)"
 	}
 }
@@ -183,21 +164,18 @@ function Assert-Sftp
 
 # ---------------------------------------------------------------- deploy steps
 
-function Assert-CanLogIn
-{
+function Assert-CanLogIn {
 	param($Session)
 
 	$result = Invoke-Sftp $Session @('pwd')
 	Assert-Sftp $result "Could not log in. If this mentions the host key, connect once by hand with psftp to accept it."
 }
 
-function Initialize-RehearsalSite
-{
+function Initialize-RehearsalSite {
 	param($Session, $Layout)
 
 	$exists = (Invoke-Sftp $Session @("ls $($Layout.Live)")).Succeeded
-	if ($exists)
-	{
+	if ($exists) {
 		return
 	}
 
@@ -205,8 +183,7 @@ function Initialize-RehearsalSite
 	Assert-Sftp (Invoke-Sftp $Session @("mkdir $($Layout.Live)")) 'Could not create the rehearsal site.'
 }
 
-function Publish-Release
-{
+function Publish-Release {
 	param($Session, $Layout, [string]$LocalDir)
 
 	Write-Host "Uploading to $($Layout.Incoming) ..."
@@ -219,8 +196,7 @@ function Publish-Release
 	Assert-Sftp $result 'Upload failed (live site untouched).'
 }
 
-function Switch-ToIncoming
-{
+function Switch-ToIncoming {
 	param($Session, $Layout)
 
 	Write-Host 'Swapping...'
@@ -229,15 +205,13 @@ function Switch-ToIncoming
 	Assert-Sftp $result "Could not rename the live folder (live site untouched; the upload stays as $($Layout.Incoming))."
 
 	$result = Invoke-Sftp $Session @("rename $($Layout.Incoming) $($Layout.Live)")
-	if (-not $result.Succeeded)
-	{
+	if (-not $result.Succeeded) {
 		Undo-Switch $Session $Layout
 		throw "Second rename failed; the previous site was put back.`n$($result.Output)"
 	}
 }
 
-function Undo-Switch
-{
+function Undo-Switch {
 	param($Session, $Layout)
 
 	[void](Invoke-Sftp $Session @(
@@ -246,25 +220,20 @@ function Undo-Switch
 	))
 }
 
-function Test-LiveSite
-{
+function Test-LiveSite {
 	Write-Host 'Smoke test...'
 	$allOk = $true
 
-	foreach ($path in $SmokeTestPaths)
-	{
-		try
-		{
+	foreach ($path in $SmokeTestPaths) {
+		try {
 			$status = (Invoke-WebRequest "$SiteUrl$path" -UseBasicParsing -TimeoutSec 20).StatusCode
 		}
-		catch
-		{
+		catch {
 			$status = 0
 		}
 
 		Write-Host "  $path -> $status"
-		if ($status -ne 200)
-		{
+		if ($status -ne 200) {
 			$allOk = $false
 		}
 	}
@@ -272,8 +241,7 @@ function Test-LiveSite
 	return $allOk
 }
 
-function Show-RehearsalResult
-{
+function Show-RehearsalResult {
 	param($Session, $Layout)
 
 	$listing = Invoke-Sftp $Session @("ls $($Layout.Live)")
@@ -281,12 +249,10 @@ function Show-RehearsalResult
 	Write-Host "The previous folder is $($Layout.Previous). Remove it in FileZilla when finished."
 }
 
-function Confirm-LiveOrRollBack
-{
+function Confirm-LiveOrRollBack {
 	param($Session, $Layout, [string]$Commit)
 
-	if (Test-LiveSite)
-	{
+	if (Test-LiveSite) {
 		Write-Host "Deployed $Commit. Previous version kept as $($Layout.Previous) (delete it in FileZilla when you like)." -ForegroundColor Green
 		return
 	}
@@ -299,8 +265,7 @@ function Confirm-LiveOrRollBack
 
 # ------------------------------------------------------------------------ main
 
-function Invoke-Deploy
-{
+function Invoke-Deploy {
 	$config = Get-DeployConfig
 	Assert-DeployableRef $Ref $Test.IsPresent
 
@@ -311,8 +276,7 @@ function Invoke-Deploy
 	$workDir = Join-Path ([IO.Path]::GetTempPath()) "anne-miek-release-$stamp"
 	New-Item -ItemType Directory $workDir | Out-Null
 
-	try
-	{
+	try {
 		Write-Host "Building release from $Ref ($commit)..."
 		$releaseDir = New-Release $Ref $workDir
 
@@ -325,25 +289,21 @@ function Invoke-Deploy
 
 		Assert-CanLogIn $session
 
-		if ($Test)
-		{
+		if ($Test) {
 			Initialize-RehearsalSite $session $layout
 		}
 
 		Publish-Release $session $layout $releaseDir
 		Switch-ToIncoming $session $layout
 
-		if ($Test)
-		{
+		if ($Test) {
 			Show-RehearsalResult $session $layout
 		}
-		else
-		{
+		else {
 			Confirm-LiveOrRollBack $session $layout $commit
 		}
 	}
-	finally
-	{
+	finally {
 		Remove-Item $workDir -Recurse -Force -ErrorAction SilentlyContinue
 	}
 }

@@ -42,7 +42,9 @@ $SmokeTestPaths = @('/', '/tarief.php', '/vergoedingen.php', '/css/main.css')
 
 # Output we do not use goes here (visible with -Verbose), never into a result.
 function Write-Log {
-	param([Parameter(ValueFromPipeline)]$Message)
+	param(
+		[Parameter(ValueFromPipeline)]$Message
+	)
 
 	process {
 		Write-Verbose "$Message"
@@ -65,9 +67,17 @@ function Get-DeployConfig {
 }
 
 function Get-RemoteLayout {
-	param([bool]$Rehearsal, [string]$Stamp)
+	param(
+		[bool]$Rehearsal,
+		[string]$Stamp
+	)
 
-	$base = if ($Rehearsal) { '/deployTest' } else { '' }
+	if ($Rehearsal) {
+		$base = '/deployTest'
+	}
+	else {
+		$base = ''
+	}
 
 	[pscustomobject]@{
 		Live     = "$base/website"
@@ -80,7 +90,10 @@ function Get-RemoteLayout {
 # ------------------------------------------------------------------------- git
 
 function Assert-DeployableRef {
-	param([string]$GitRef, [bool]$Rehearsal)
+	param(
+		[string]$GitRef,
+		[bool]$Rehearsal
+	)
 
 	if ($Rehearsal) {
 		return
@@ -100,7 +113,9 @@ function Assert-DeployableRef {
 }
 
 function Assert-NativeSuccess {
-	param([string]$FailureMessage)
+	param(
+		[string]$FailureMessage
+	)
 
 	if ($LASTEXITCODE -ne 0) {
 		throw $FailureMessage
@@ -108,7 +123,10 @@ function Assert-NativeSuccess {
 }
 
 function New-Release {
-	param([string]$GitRef, [string]$WorkDir)
+	param(
+		[string]$GitRef,
+		[string]$WorkDir
+	)
 
 	$releaseDir = Join-Path $WorkDir 'site'
 	$archivePath = Join-Path $WorkDir 'release.tar'
@@ -139,14 +157,19 @@ function New-Release {
 # ------------------------------------------------------------------------ sftp
 
 function Read-Password {
-	param([string]$User)
+	param(
+		[string]$User
+	)
 
 	$secure = Read-Host "Strato password for $User" -AsSecureString
 	[Net.NetworkCredential]::new('', $secure).Password
 }
 
 function Invoke-Sftp {
-	param($Session, [string[]]$Commands)
+	param(
+		$Session,
+		[string[]]$Commands
+	)
 
 	$batchPath = Join-Path $Session.WorkDir 'batch.txt'
 	Set-Content -Path $batchPath -Value $Commands -Encoding ascii
@@ -169,7 +192,10 @@ function Invoke-Sftp {
 }
 
 function Assert-Sftp {
-	param($Result, [string]$FailureMessage)
+	param(
+		$Result,
+		[string]$FailureMessage
+	)
 
 	if (-not $Result.Succeeded) {
 		throw "$FailureMessage`n$($Result.Output)"
@@ -180,14 +206,19 @@ function Assert-Sftp {
 # ---------------------------------------------------------------- deploy steps
 
 function Assert-CanLogIn {
-	param($Session)
+	param(
+		$Session
+	)
 
 	$result = Invoke-Sftp $Session @('pwd')
 	Assert-Sftp $result "Could not log in. If this mentions the host key, connect once by hand with psftp to accept it."
 }
 
 function Initialize-RehearsalSite {
-	param($Session, $Layout)
+	param(
+		$Session,
+		$Layout
+	)
 
 	$exists = (Invoke-Sftp $Session @("ls $($Layout.Live)")).Succeeded
 	if ($exists) {
@@ -199,7 +230,11 @@ function Initialize-RehearsalSite {
 }
 
 function Publish-Release {
-	param($Session, $Layout, [string]$LocalDir)
+	param(
+		$Session,
+		$Layout,
+		[string]$LocalDir
+	)
 
 	Write-Host "Uploading to $($Layout.Incoming) ..."
 	$result = Invoke-Sftp $Session @(
@@ -212,7 +247,10 @@ function Publish-Release {
 }
 
 function Switch-ToIncoming {
-	param($Session, $Layout)
+	param(
+		$Session,
+		$Layout
+	)
 
 	Write-Host 'Swapping...'
 
@@ -227,7 +265,10 @@ function Switch-ToIncoming {
 }
 
 function Undo-Switch {
-	param($Session, $Layout)
+	param(
+		$Session,
+		$Layout
+	)
 
 	$result = Invoke-Sftp $Session @(
 		"rename $($Layout.Live) $($Layout.Incoming)",
@@ -261,7 +302,10 @@ function Test-LiveSite {
 }
 
 function Show-RehearsalResult {
-	param($Session, $Layout)
+	param(
+		$Session,
+		$Layout
+	)
 
 	$listing = Invoke-Sftp $Session @("ls $($Layout.Live)")
 	Write-Host "Rehearsal done. Contents of $($Layout.Live) now:`n$($listing.Output)"
@@ -269,7 +313,11 @@ function Show-RehearsalResult {
 }
 
 function Confirm-LiveOrRollBack {
-	param($Session, $Layout, [string]$Commit)
+	param(
+		$Session,
+		$Layout,
+		[string]$Commit
+	)
 
 	if (Test-LiveSite) {
 		Write-Host "Deployed $Commit. Previous version kept as $($Layout.Previous) (delete it in FileZilla when you like)." -ForegroundColor Green

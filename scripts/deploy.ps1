@@ -38,6 +38,18 @@ $TarExe = Join-Path $env:SystemRoot 'System32\tar.exe'
 $SmokeTestPaths = @('/', '/tarief.php', '/vergoedingen.php', '/css/main.css')
 
 
+# --------------------------------------------------------------------- logging
+
+# Output we do not use goes here (visible with -Verbose), never into a result.
+function Write-Log {
+	param([Parameter(ValueFromPipeline)]$Message)
+
+	process {
+		Write-Verbose "$Message"
+	}
+}
+
+
 # ---------------------------------------------------------------- configuration
 
 function Get-DeployConfig {
@@ -79,7 +91,7 @@ function Assert-DeployableRef {
 		throw "You are on '$branch'. Real deploys come from main (use -Ref to override)."
 	}
 
-	git -C $RepoRoot fetch -q
+	git -C $RepoRoot fetch -q 2>&1 | Write-Log
 	$refCommit = (git -C $RepoRoot rev-parse $GitRef).Trim()
 	$mainCommit = (git -C $RepoRoot rev-parse origin/main).Trim()
 	if ($refCommit -ne $mainCommit) {
@@ -100,13 +112,13 @@ function New-Release {
 
 	$releaseDir = Join-Path $WorkDir 'site'
 	$archivePath = Join-Path $WorkDir 'release.tar'
-	New-Item -ItemType Directory $releaseDir | Out-Null
+	New-Item -ItemType Directory $releaseDir | Write-Log
 
-	git -C $RepoRoot archive --format=tar -o $archivePath $GitRef
+	git -C $RepoRoot archive --format=tar -o $archivePath $GitRef 2>&1 | Write-Log
 	Assert-NativeSuccess 'git archive failed.'
 
 	# Windows' own tar: the one Git Bash puts first on PATH cannot read C:\ paths.
-	& $TarExe -xf $archivePath -C $releaseDir
+	& $TarExe -xf $archivePath -C $releaseDir 2>&1 | Write-Log
 	Assert-NativeSuccess 'Unpacking the release failed.'
 
 	$files = @(Get-ChildItem $releaseDir -Recurse -File)
@@ -147,9 +159,12 @@ function Invoke-Sftp {
 		Remove-Item $batchPath -Force
 	}
 
+	$text = $output -join "`n"
+	Write-Log "psftp $($Commands -join ' | ') -> exit $exitCode`n$text"
+
 	[pscustomobject]@{
 		Succeeded = ($exitCode -eq 0)
-		Output    = ($output -join "`n")
+		Output    = $text
 	}
 }
 
@@ -214,10 +229,14 @@ function Switch-ToIncoming {
 function Undo-Switch {
 	param($Session, $Layout)
 
-	[void](Invoke-Sftp $Session @(
+	$result = Invoke-Sftp $Session @(
 		"rename $($Layout.Live) $($Layout.Incoming)",
 		"rename $($Layout.Previous) $($Layout.Live)"
-	))
+	)
+
+	if (-not $result.Succeeded) {
+		Write-Warning "Rolling back FAILED. Check the folders by hand. Previous site: $($Layout.Previous)`n$($result.Output)"
+	}
 }
 
 function Test-LiveSite {
@@ -274,7 +293,7 @@ function Invoke-Deploy {
 	$layout = Get-RemoteLayout $Test.IsPresent $stamp
 
 	$workDir = Join-Path ([IO.Path]::GetTempPath()) "anne-miek-release-$stamp"
-	New-Item -ItemType Directory $workDir | Out-Null
+	New-Item -ItemType Directory $workDir | Write-Log
 
 	try {
 		Write-Host "Building release from $Ref ($commit)..."

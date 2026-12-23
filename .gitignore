@@ -233,3 +233,6 @@ pip-log.txt
 # Claude Code
 .claude/
 handoff.md
+
+# Deploy settings (host and user name of the SFTP account)
+scripts/deploy.local.psd1

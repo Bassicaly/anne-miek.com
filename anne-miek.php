@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Over osteopaat Anne-Miek de Nijs";
 $description = "Wie is Anne-Miek de Nijs, Osteopaat, en wat heeft zij zoal gedaan.";
 $keywords = "opleidingen werkervaring cursussen workshops afgestudeerd osteopathie bij kinderen diploma";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Anne-Miek de Nijs</h2>
@@ -113,4 +113,4 @@ $keywords = "opleidingen werkervaring cursussen workshops afgestudeerd osteopath
 	</details>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Geschiedenis";
 $description = "Ruim een eeuw geleden ontwikkeld door Andrew T. Still in Amerika. Hij combineerde zijn medische kennis met eigen, nieuwe inzichten.";
 $keywords = "";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Geschiedenis</h2>
@@ -19,4 +19,4 @@ $keywords = "";
 	<p>De laatste tien jaar raakt osteopathie ook in Nederland steeds meer bekend. Op dit moment wordt in Nederland osteopathie door zorgverzekeraars nog gezien als een alternatieve behandelwijze. De Nederlandse Vereniging voor Osteopaten maakt zich hard voor de erkenning van osteopathie als reguliere geneeskunde in Nederland. Binnenkort wordt het Nederlandse Register voor Osteopathie bijgeschreven in het keurmerkregister van VWS.</p>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

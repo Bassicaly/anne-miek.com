@@ -1,4 +1,4 @@
-<?php $ga_id = analytics_id($INC_DIR . "analytics.php"); ?>
+<?php $ga_id = analytics_id(INC_DIR . "analytics.php"); ?>
 	<footer id="main-footer">
 		Designed and hosted at <span class="mylogo">Bolster Data Services</span><br>
 <?php if ($ga_id !== ''): ?>

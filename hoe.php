@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Wat is osteopathie";
 $description = "Alles in het lichaam beweegt, van spieren tot bloedvaten, van ingewanden tot botten. Osteopathie is een veilige geneeskunde die zich richt op de beweging van en in het lichaam.";
 $keywords = "manuele geneeswijze weefsels in verbinding";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Hoe werkt osteopathie</h2>
@@ -18,4 +18,4 @@ $keywords = "manuele geneeswijze weefsels in verbinding";
 	<p>Een osteopaat is geen vervanger voor de huisarts of specialist, maar werkt er juist mee samen. Als het nodig is, verwijst een osteopaat door.</p>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

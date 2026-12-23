@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Anne-Miek en haar passie voor zingen";
 $description = "Wie is Anne-Miek de Nijs, gepassioneerd a-capellazanger.";
 $keywords = "barbershop zingen zangeres Anne-Miek de Nijs accapella";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Wat is barbershop?</h2>
@@ -58,4 +58,4 @@ $keywords = "barbershop zingen zangeres Anne-Miek de Nijs accapella";
 	</div>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

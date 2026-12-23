@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Osteopathische behandeling";
 $description = "Met zachte en soms stevige handgrepen maakt de osteopaat lichaamsweefsels weer beweeglijk. Als de behandeling aanslaat, merkt u al snel vooruitgang.";
 $keywords = "behandeling handgrepen";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>Behandeling: wat gebeurt er?</h2>
@@ -16,4 +16,4 @@ $keywords = "behandeling handgrepen";
 	<p>Als de behandeling aanslaat, merkt u al snel vooruitgang. Meestal zijn 4 tot 7 behandelingen voldoende voor herstel.</p>
 </section>
 
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

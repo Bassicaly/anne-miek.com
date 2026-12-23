@@ -1,13 +1,13 @@
 <?php
-$INC_DIR = $_SERVER["DOCUMENT_ROOT"] . "/inc/";
+require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Uw privacy";
 $description = "Uw privacy bij osteopathie: uw dossier, de zorgnota en uw rechten volgens de AVG en de WGBO";
 $keywords = "AVG WGBO privacy gegevens beroepsgeheim";
 ?>
 
-<?php require($INC_DIR . "header.php"); ?>
+<?php require INC_DIR . "header.php"; ?>
 
-<?php require($INC_DIR . "nav.php"); ?>
+<?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
 	<h2>UW PRIVACY</h2>
@@ -44,4 +44,4 @@ $keywords = "AVG WGBO privacy gegevens beroepsgeheim";
 	<p>De grondslag voor deze verwerking is uw toestemming (artikel 6 lid 1 onder a van de AVG).</p>
 	<p>De video's van YouTube en de kaarten van Google Maps op deze website worden pas geladen nadat u daarop heeft geklikt. Google kan dan ook cookies plaatsen. Dit staat los van de meting hierboven.</p>
 </section>
-<?php require($INC_DIR . "footer.php"); ?>
+<?php require INC_DIR . "footer.php"; ?>

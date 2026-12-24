@@ -206,6 +206,6 @@ function h($text) {
 	Terug naar <a href="/tarief.php">tarieven</a>.</p>
 </section>
 
-<script defer src="/js/vergoedingen.js"></script>
+<script defer src="<?=auto_version('/js/vergoedingen.js')?>"></script>
 
 <?php require INC_DIR . "footer.php"; ?>

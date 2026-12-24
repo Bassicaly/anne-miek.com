@@ -16,6 +16,9 @@ RedirectMatch 403 ^/inc/
 	RewriteCond %{HTTPS} !=on
 	RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 	RewriteRule ^ https://www.anne-miek.com%{REQUEST_URI} [R=301,L]
+	# A missing .php file never reaches Apache's error page (PHP answers "No input file specified"): show the friendly 404 instead
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteRule \.php$ /404.php [L]
 </IfModule>
 
 # ---- Compression for text files ----

@@ -30,6 +30,7 @@
 	<meta property="og:description" content="<?= htmlspecialchars($description) ?>">
 	<meta property="og:url" content="<?= htmlspecialchars($canonical_url) ?>">
 	<meta property="og:image" content="https://www.anne-miek.com/img/bloeminhandenheader.png">
+	<?php render_business_jsonld(INC_DIR . "business.php", $_SERVER['SCRIPT_NAME']); ?>
 	<!-- END SEO -->
     
     <!-- setup at least some compatability for mobile devices -->

@@ -47,7 +47,7 @@ h1, h2, h3, p, ul, ol {
 	margin: 0 0 .75em;
 }
 
-h2 {
+h1, h2 {
 	font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
 	line-height: 1.3;
 }
@@ -235,7 +235,7 @@ html.consent-open body {
 }
 
 #main-head img,
-#main-head h1 {
+#main-head .site-title {
 	grid-area: 1 / 1;
 }
 
@@ -247,11 +247,12 @@ html.consent-open body {
 	opacity: 0.28;          /* flower fades into the background */
 }
 
-#main-head h1 {
+#main-head .site-title {
 	align-self: center;
 	margin: 0;
 	padding: 0 var(--gutter) 0 4.25rem;   /* leave room for the hamburger on the left */
 	font-size: clamp(1.2rem, 0.7rem + 3vw, 1.6rem);
+	font-weight: bold;
 	line-height: 1.15;
 	color: var(--gold);
 	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
@@ -266,7 +267,7 @@ html.consent-open body {
 		background: linear-gradient(to bottom, transparent 40%, rgba(48, 39, 30, 0.9) 100%);
 	}
 
-	#main-head h1 {
+	#main-head .site-title {
 		position: relative;
 		z-index: 1;
 	}
@@ -278,7 +279,7 @@ html.consent-open body {
 		opacity: 0.65;
 	}
 
-	#main-head h1 {
+	#main-head .site-title {
 		align-self: end;
 		padding: 0 var(--gutter) .6em;
 		text-align: center;

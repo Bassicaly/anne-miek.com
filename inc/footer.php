@@ -8,7 +8,7 @@
 <?php render_consent_banner($ga_id); ?>
 </div>
 <?php if ($ga_id !== ''): ?>
-<script defer src="/js/consent.js"></script>
+<script defer src="<?=auto_version('/js/consent.js')?>"></script>
 <?php endif; ?>
 </body>
 </html>

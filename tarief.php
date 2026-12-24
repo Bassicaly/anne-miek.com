@@ -10,7 +10,7 @@
 <?php require INC_DIR . "nav.php"; ?>
 
 	<section id="content">
-	<h2>Kosten / Vergoeding door verzekeraar</h2>
+	<h1>Kosten / Vergoeding door verzekeraar</h1>
 	<p>De tarieven zijn als volgt:</p>
 	<p>1e consult van 1 uur: € 95,- </p>
 	<p>Vervolgconsulten van 45 minuten: € 88,-</p>

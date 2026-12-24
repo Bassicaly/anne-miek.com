@@ -7,3 +7,38 @@ Redirect 301 /routetussendebogen.php /contact.php
 
 # The includes are not pages: nobody should request them directly
 RedirectMatch 403 ^/inc/
+
+# ---- One address: always https://www.anne-miek.com ----
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTP_HOST} ^anne-miek\.com$ [NC]
+	RewriteRule ^ https://www.anne-miek.com%{REQUEST_URI} [R=301,L]
+	RewriteCond %{HTTPS} !=on
+	RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+	RewriteRule ^ https://www.anne-miek.com%{REQUEST_URI} [R=301,L]
+	# A missing .php file never reaches Apache's error page (PHP answers "No input file specified"): show the friendly 404 instead
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteRule \.php$ /404.php [L]
+</IfModule>
+
+# ---- Compression for text files ----
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript image/svg+xml
+</IfModule>
+
+# ---- Browser caching ----
+# CSS and JS are versioned by auto_version() (?v=timestamp), so a long time is safe.
+# Images are not versioned: a week, so a replaced photo shows up soon.
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType text/css "access plus 1 month"
+	ExpiresByType application/javascript "access plus 1 month"
+	ExpiresByType text/javascript "access plus 1 month"
+	ExpiresByType image/png "access plus 1 week"
+	ExpiresByType image/jpeg "access plus 1 week"
+	ExpiresByType image/webp "access plus 1 week"
+	ExpiresByType image/x-icon "access plus 1 week"
+</IfModule>
+
+# ---- Friendly 404 page ----
+ErrorDocument 404 /404.php

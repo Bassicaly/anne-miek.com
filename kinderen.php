@@ -10,7 +10,7 @@ $keywords = "astma kinderen buikpijn motorische ontwikkeling eczeem gedragsprobl
 <?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
-	<h2>Osteopathie bij kinderen</h2>
+	<h1>Osteopathie bij kinderen</h1>
 	<p>Een osteopaat kan ook bij kinderen veel klachten verhelpen. De eerste keer dat u met uw kind komt, worden er veel vragen gesteld: over de klacht, maar ook over een eventuele ziektegeschiedenis en leefgewoonten. Zo probeert hij/zij te achterhalen welk weefsel bij uw kind klachten veroorzaakt en wat de oorzaak hiervan is.</p>
 	<p>Daarna volgt een uitgebreid lichamelijk onderzoek. De osteopaat onderzoekt welk bewegingsverlies het lichaam zichzelf niet meer herstelt. Dat doet hij/zij terwijl het kind in zijn of haar ondergoed afwisselend zit, ligt en/of staat.</p>
 	<p>Ik besteed veel tijd en energie aan het op het gemak stellen van het kind. Oudere kinderen kunt u voorbereiden op een bezoek door samen met uw kind de site te lezen. U kunt uw kind vertellen dat de osteopaat aan zijn lichaam zal voelen, maar dat het geen pijn zal doen.</p>

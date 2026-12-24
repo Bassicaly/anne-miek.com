@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Geschiedenis";
-$description = "Ruim een eeuw geleden ontwikkeld door Andrew T. Still in Amerika. Hij combineerde zijn medische kennis met eigen, nieuwe inzichten.";
+$title = "Geschiedenis van de osteopathie";
+$description = "Osteopathie is ruim een eeuw geleden ontwikkeld door Andrew T. Still in Amerika. Lees hoe hij medische kennis combineerde met nieuwe inzichten.";
 $keywords = "";
 ?>
 

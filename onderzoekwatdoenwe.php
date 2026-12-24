@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Osteopathisch onderzoek";
-$description = "Er wordt onderzocht door welk bewegingsverlies het lichaam niet meer uit zichzelf herstelt.";
+$title = "Het osteopathisch onderzoek";
+$description = "Bij het osteopathisch onderzoek zoekt de osteopaat waar het lichaam bewegingsverlies heeft en daardoor niet meer vanzelf herstelt. Lees hoe dat gaat.";
 $keywords = "het osteopathisch onderzoek anamneze";
 ?>
 

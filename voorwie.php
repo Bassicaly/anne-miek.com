@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Voor wie?";
-$description = "Osteopathie voor baby's, kinderen, zwangeren en volwassenen. Anne-Miek Osteopathie in Amsterdam behandelt de hele familie.";
+$title = "Osteopathie voor het hele gezin";
+$description = "Osteopathie voor baby's, kinderen, zwangeren en volwassenen: Anne-Miek Osteopathie in Amsterdam behandelt het hele gezin. Kies uw situatie.";
 $keywords = "osteopathie baby's kinderen zwangeren volwassenen amsterdam";
 ?>
 

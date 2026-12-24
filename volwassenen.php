@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Osteopathie bij volwassenen";
-$description = "Osteopathie bij volwassenen kan over allerlei klachten gaan: rug- en nekklachten, whiplash, RSI, migraine, incontinentie, maag- en darmklachten";
+$title = "Osteopathie voor volwassenen";
+$description = "Osteopathie voor volwassenen in Amsterdam, bijvoorbeeld bij rug- en nekklachten, whiplash, RSI, migraine of maag- en darmklachten. Maak een afspraak.";
 $keywords = "osteopathie bij volwassenen onoplosbaar oorzaak vinden";
 ?>
 

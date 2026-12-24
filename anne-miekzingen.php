@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
 $title = "Anne-Miek en haar passie voor zingen";
-$description = "Wie is Anne-Miek de Nijs, gepassioneerd a-capellazanger.";
+$description = "Naast haar werk als osteopaat is Anne-Miek de Nijs gepassioneerd a-capellazanger. Lees wat barbershop is en wat het voor haar betekent.";
 $keywords = "barbershop zingen zangeres Anne-Miek de Nijs accapella";
 ?>
 

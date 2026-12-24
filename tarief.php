@@ -1,7 +1,7 @@
 <?php
 	require_once __DIR__ . "/inc/bootstrap.php";
-	$title = "Tarieven en vergoeding";
-	$description = "Prijs van een consult en wat de verzekeraar vergoedt. Osteopathie bij Anne-Miek in Amsterdam";
+	$title = "Tarief osteopathie en vergoeding";
+	$description = "Wat kost een consult osteopathie bij Anne-Miek in Amsterdam, wat vergoedt uw zorgverzekeraar en hoe annuleert u? Tarieven en betaalinfo op een rij.";
 	$keywords = "vergoeding voor behandeling";
 ?>
 

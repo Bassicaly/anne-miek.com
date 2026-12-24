@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Osteopathische behandeling";
-$description = "Met zachte en soms stevige handgrepen maakt de osteopaat lichaamsweefsels weer beweeglijk. Als de behandeling aanslaat, merkt u al snel vooruitgang.";
+$title = "De osteopathische behandeling";
+$description = "Met zachte en soms stevige handgrepen maakt de osteopaat weefsels weer beweeglijk. Lees wat u van een behandeling bij Anne-Miek kunt verwachten.";
 $keywords = "behandeling handgrepen";
 ?>
 

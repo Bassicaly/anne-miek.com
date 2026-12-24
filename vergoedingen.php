@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Vergoedingen osteopathie per verzekeraar";
+$title = "Vergoeding osteopathie verzekeraars";
 $description = "Zoek snel wat uw zorgverzekeraar vergoedt voor osteopathie: bedrag per consult en per jaar, per pakket. Overzicht per 1 januari 2027 (ter oriëntatie).";
 $keywords = "vergoeding osteopathie zorgverzekeraar aanvullende verzekering";
 

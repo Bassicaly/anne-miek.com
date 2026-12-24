@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Wat is osteopathie";
-$description = "Alles in het lichaam beweegt, van spieren tot bloedvaten, van ingewanden tot botten. Osteopathie is een veilige geneeskunde die zich richt op de beweging van en in het lichaam.";
+$title = "Wat is osteopathie en hoe werkt het";
+$description = "Osteopathie richt zich op de beweging van en in het lichaam: van spieren en botten tot bloedvaten en ingewanden. Lees hoe een osteopaat te werk gaat.";
 $keywords = "manuele geneeswijze weefsels in verbinding";
 ?>
 

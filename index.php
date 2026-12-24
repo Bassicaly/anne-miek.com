@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Anne-Miek Osteopathie";
-$description = "Osteopathie: een veilige geneeswijze die meedenkt met uw lichaam en u helpt bij herstellen van klachten. Anne-Miek de Nijs in Amsterdam";
+$title = "Osteopaat in Amsterdam";
+$description = "Osteopaat Anne-Miek de Nijs in Amsterdam behandelt baby's, kinderen, zwangeren en volwassenen. Lees hoe osteopathie werkt en maak een afspraak.";
 $keywords = "osteopathie amsterdam geschikt voor iedereen geneeswijze zachte behandeltechnieken";
 ?>
 

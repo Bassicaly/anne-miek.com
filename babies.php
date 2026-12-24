@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Osteopathie bij baby's";
-$description = "Osteopathie bij baby's kan goed helpen bij huilbaby's, slaapproblemen, onrust, refluxklachten, voorkeurshouding, platte schedel, darmkrampjes, exceem en nog meer.";
+$title = "Osteopaat voor baby's in Amsterdam";
+$description = "Osteopathie bij baby's in Amsterdam, bijvoorbeeld bij huilen, onrust, reflux, een voorkeurshouding of een platte schedel. Lees hoe Anne-Miek uw baby kan helpen.";
 $keywords = "baby's huilbaby's afgeplat hoofd darmkrampjes refluxklachten eczeem";
 ?>
 

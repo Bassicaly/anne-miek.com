@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "De osteopaat";
-$description = "Anne-Miek de Nijs is osteopaat in Amsterdam. Zij heeft gewerkt bij Osteopathie Amsterdam. Zij is gespecialiseerd in osteopathie bij kinderen en baby's";
+$title = "Osteopaat Anne-Miek de Nijs";
+$description = "Maak kennis met Anne-Miek de Nijs, osteopaat in Amsterdam en gespecialiseerd in osteopathie bij baby's en kinderen. Lees over haar werkwijze.";
 $keywords = "nvo nro beroepsopleiding osteopaten geregistreerd beroepscompetentieprofiel";
 ?>
 

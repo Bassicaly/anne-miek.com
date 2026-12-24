@@ -48,6 +48,6 @@
 		<header id="main-head">
 			<div>
 				<img src="/img/bloeminhandenheader.png" alt="bloem in handen" width="1000" height="493">
-				<h1>Anne-Miek Osteopathie</h1>				
+				<p class="site-title">Anne-Miek Osteopathie</p>				
 			</div>
 		</header>

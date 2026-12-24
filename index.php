@@ -10,7 +10,7 @@ $keywords = "osteopathie amsterdam geschikt voor iedereen geneeswijze zachte beh
 <?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
-	<h2>Osteopathie: een veilige geneeswijze die meedenkt met uw lichaam en u helpt bij herstellen van klachten.</h2>
+	<h1>Osteopathie: een veilige geneeswijze die meedenkt met uw lichaam en u helpt bij herstellen van klachten.</h1>
 	<br>
 	<h3>Waarom Osteopathie?</h3>
 	<ul>

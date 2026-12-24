@@ -99,4 +99,53 @@
          . '<button type="button" class="consent-btn" data-consent="denied">Liever niet</button>'
          . '</div></div>';
     }
+
+    /**
+     *  Prints the practice's structured data (schema.org JSON-LD) for search engines.
+     *  Facts come from a settings file (inc/business.php); only the pages listed
+     *  there ('show_on') carry it. Prints nothing if the file is missing or invalid.
+     *
+     *  @param $file  Absolute path of the settings file.
+     *  @param $page  Path of the current page, e.g. '/index.php'.
+     */
+    function render_business_jsonld($file, $page)
+    {
+      if (!is_file($file)) return;
+      $b = require $file;
+      if (!is_array($b) || !in_array($page, $b['show_on'] ?? [], true)) return;
+
+      $l = $b['location'];
+      $address = [
+        '@type'           => 'PostalAddress',
+        'streetAddress'   => $l['street'],
+        'postalCode'      => $l['postcode'],
+        'addressLocality' => $l['city'],
+        'addressCountry'  => $l['country'],
+      ];
+
+      $data = [
+        '@context'  => 'https://schema.org',
+        '@type'     => 'MedicalBusiness',
+        'name'      => $b['name'],
+        'url'       => $b['url'],
+        'image'     => $b['image'],
+        'email'     => $b['email'],
+        'telephone' => $b['telephone'],
+        'address'   => $address,
+        'geo'       => ['@type' => 'GeoCoordinates', 'latitude' => $l['latitude'], 'longitude' => $l['longitude']],
+        'location'  => ['@type' => 'Place', 'name' => $l['name'], 'url' => $l['url'], 'address' => $address],
+        'employee'  => ['@type' => 'Person', 'name' => $b['person']['name'], 'jobTitle' => $b['person']['job_title']],
+        'openingHoursSpecification' => [[
+          '@type'     => 'OpeningHoursSpecification',
+          'dayOfWeek' => $b['open_days'],
+          'opens'     => $b['opens'],
+          'closes'    => $b['closes'],
+        ]],
+        'sameAs'    => [$l['url']],
+      ];
+
+      echo '<script type="application/ld+json">'
+         . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)
+         . '</script>' . "\n";
+    }
 ?>

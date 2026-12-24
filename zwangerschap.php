@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Osteopathie en zwangerschap";
-$description = "Een veilige manier om moeder en kind zo goed mogelijk voor te bereiden.";
+$title = "Osteopathie tijdens zwangerschap";
+$description = "Osteopathie tijdens de zwangerschap in Amsterdam: een veilige manier om moeder en kind zo goed mogelijk voor te bereiden. Lees wanneer het zinvol kan zijn.";
 $keywords = "zwangerschap stuitligging problemen met bekkenbodem obstipatie";
 ?>
 

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Wanneer naar de Osteopaat";
-$description = "Klachten aan de rug, nek, schouder, heup, bekken, maag en darmen maar ook huilbaby's, zwangerschap, verstuikingen, whiplash, hoofdpijn, RSI, vermoeidheid etc.";
+$title = "Wanneer naar de osteopaat?";
+$description = "Rug-, nek- of schouderklachten, huilbaby's, zwangerschapsklachten, hoofdpijn of RSI: lees bij welke klachten een bezoek aan de osteopaat zinvol kan zijn.";
 $keywords = "osteopathie is voor rug of nekpijn whiplash migraine sportblessures hoofdpijn";
 ?>
 

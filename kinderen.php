@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/inc/bootstrap.php";
-$title = "Osteopathie bij kinderen";
-$description = "Osteopathie bij kinderen heeft vaak baat bij motorische ontwikkelingen, astma, eczeem, bedlassen, buikpijn, gedragsproblemen, etc.";
+$title = "Osteopaat voor kinderen in Amsterdam";
+$description = "Osteopathie bij kinderen in Amsterdam, bijvoorbeeld bij motorische ontwikkeling, astma, eczeem, bedplassen of buikpijn. Lees hoe Anne-Miek te werk gaat.";
 $keywords = "astma kinderen buikpijn motorische ontwikkeling eczeem gedragsproblemen leerproblemen dyslexie hyperactiviteit";
 ?>
 

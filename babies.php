@@ -10,7 +10,7 @@ $keywords = "baby's huilbaby's afgeplat hoofd darmkrampjes refluxklachten eczeem
 <?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
-	<h2>Osteopathie bij baby's</h2>
+	<h1>Osteopathie bij baby's</h1>
 	<img class="right" src="/img/rp1.png" alt="Een tweeling bij Anne-Miek onder behandeling" width="400" height="268">
 	<p>Tijdens een bevalling worden grote krachten uitgeoefend op het lichaam van het ongeboren kind. De beweeglijkheid van het lichaampje en de schedel zorgen er in het algemeen voor dat deze krachten goed opgevangen kunnen worden. Maar als de bevalling erg lang heeft geduurd, of als deze juist heel snel is gegaan, dan kan dat gevolgen hebben voor het welzijn van het kind. Ook kunnen klachten ontstaan na een geboorte van een baby in stuitligging, na een vacuümverlossing of een keizersnede.</p>
 	<p class="example">Behandeling van baby's en kinderen is duidelijk niet hetzelfde als het behandelen van volwassenen. Daarvoor is dan ook een 2 jarige vervolg opleiding die ik heb afgerond; Osteopathie bij Kinderen.</p>

@@ -146,7 +146,7 @@ function h($text) {
 <?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
-	<h2>Vergoedingen per verzekeraar</h2>
+	<h1>Vergoedingen per verzekeraar</h1>
 
 	<div class="notice" role="note">
 		<p><strong>Let op: dit is niet de officiële bron.</strong> Deze pagina is overgenomen uit het

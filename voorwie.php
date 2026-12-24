@@ -10,7 +10,7 @@ $keywords = "osteopathie baby's kinderen zwangeren volwassenen amsterdam";
 <?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
-	<h2>Voor wie?</h2>
+	<h1>Voor wie?</h1>
 	<p>Osteopathie is geschikt voor jong en oud. Anne-Miek behandelt baby's, kinderen, zwangere vrouwen en volwassenen. Kies hieronder het onderwerp dat bij u past.</p>
 	<div class="cards">
 		<a class="card" href="/babies.php">

@@ -11,7 +11,7 @@ $description = "Deze pagina bestaat niet (meer). Ga terug naar de startpagina va
 <?php require INC_DIR . "nav.php"; ?>
 
 	<section id="content">
-	<h2>Pagina niet gevonden</h2>
+	<h1>Pagina niet gevonden</h1>
 	<p>Deze pagina bestaat niet (meer). Misschien helpt een van deze pagina's u verder:</p>
 	<ul>
 		<li><a href="/index.php">Startpagina</a></li>

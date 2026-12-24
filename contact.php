@@ -10,7 +10,7 @@ $keywords = "contact informatie";
 <?php require INC_DIR . "nav.php"; ?>
 
 <section id="content">
-	<h2>Contact</h2>
+	<h1>Contact</h1>
 
 	<p>e-mail: <a href="mailto:osteopathie@anne-miek.com">osteopathie@anne-miek.com</a></p>
 	<p>telefoon: +31 6 2550 5914</p>

@@ -49,6 +49,6 @@
 		<header id="main-head">
 			<div>
 				<img src="/img/bloeminhandenheader.webp" alt="bloem in handen" width="1000" height="493" fetchpriority="high">
-				<h1>Anne-Miek Osteopathie</h1>				
+				<p class="site-title">Anne-Miek Osteopathie</p>				
 			</div>
 		</header>
